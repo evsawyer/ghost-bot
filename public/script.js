@@ -4,7 +4,6 @@ document.addEventListener('DOMContentLoaded', () => {
     const chatMessages = document.getElementById('chat-messages');
     const clearButton = document.getElementById('clear-button');
     const debugCheckbox = document.getElementById('debug-checkbox');
-    const lightbulb = document.getElementById('lightbulb');
 
     function getMessages() {
         return JSON.parse(localStorage.getItem('messages')) || [];
@@ -28,12 +27,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
     clearButton.addEventListener('click', clearMessages);
 
-    function setLightbulbColor(color) {
-        const { r, g, b } = color;
-        const rgbColor = `rgb(${r}, ${g}, ${b})`;
-        lightbulb.style.backgroundColor = rgbColor;
-        lightbulb.style.boxShadow = `0 0 20px ${rgbColor}`;
-    }
 
     function sendMessage() {
         const messageText = messageInput.value.trim();
@@ -65,10 +58,6 @@ document.addEventListener('DOMContentLoaded', () => {
                   // Append all messages
                   messages.forEach(msg => {
                       appendUiMessage(msg);
-                      if (msg.role === 'tool' && msg.name === 'switchLightColor') {
-                          const content = JSON.parse(msg.content);
-                          setLightbulbColor(content.color);
-                      }
                   });
               })
               .catch(error => {

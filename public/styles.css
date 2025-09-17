@@ -103,18 +103,3 @@ body {
     color: #ffffff;
 }
 
-.lightbulb-container {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    padding: 20px;
-}
-
-.lightbulb {
-    width: 100px;
-    height: 100px;
-    background-color: #ffffff;
-    border-radius: 50%;
-    margin-bottom: 20px;
-    box-shadow: 0 0 20px #ffffff;
-}
